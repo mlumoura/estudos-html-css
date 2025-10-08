@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokémon API</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 2em; }
+    img { width: 150px; margin-top: 1em; }
+  </style>
+</head>
+<body>
+  <h2>Dados do Pokémon: Pikachu ⚡</h2>
+  <div id="pokemon"></div>
+
+  <script>
+    fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
+      .then(res => res.json())
+      .then(data => {
+        const nome = data.name;
+        const tipo = data.types.map(t => t.type.name).join(', ');
+        const imagem = data.sprites.front_default;
+
+        document.getElementById('pokemon').innerHTML = `
+          <h3>${nome.toUpperCase()}</h3>
+          <img src="${imagem}" alt="${nome}">
+          <p><strong>Tipo:</strong> ${tipo}</p>
+        `;
+      })
+      .catch(err => {
+        document.getElementById('pokemon').innerHTML = 'Erro ao carregar dados.';
+        console.error(err);
+      });
+  </script>
+</body>
+</html>

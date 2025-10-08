@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Países via Fetch</title>
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.10.22/css/jquery.dataTables.min.css">
+</head>
+<body>
+
+  <h2>Países via API (Fetch)</h2>
+  <table id="tabelaFetch" class="display" style="width:100%">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>População</th>
+      </tr>
+    </thead>
+  </table>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
+
+  <script>
+    fetch('https://restcountries.com/v3.1/all?fields=name,population')
+
+      .then(response => response.json())
+      .then(data => {
+        console.log(data); // 👀 Verifique se os dados estão chegando
+
+        const paises = data.map(pais => ({
+          nome: pais.name?.common || 'Desconhecido',
+          populacao: pais.population || 0
+        }));
+
+        $('#tabelaFetch').DataTable({
+          data: paises,
+          columns: [
+            { data: 'nome', title: 'Nome' },
+            { data: 'populacao', title: 'População' }
+          ]
+        });
+      })
+      .catch(error => {
+        console.error('Erro ao buscar dados da API:', error);
+      });
+  </script>
+
+</body>
+</html>
+

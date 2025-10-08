@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto Web - Página Única</title>
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.10.22/css/jquery.dataTables.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+    }
+
+    header {
+      background-color: #2b6cb0;
+      color: white;
+      padding: 1em;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #1a4c8c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5em 1em;
+      flex-wrap: wrap;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      color: white;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1em;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+      }
+
+      nav.active ul {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+        color: white;
+        font-size: 1.5em;
+        cursor: pointer;
+      }
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    section {
+      padding: 2em;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    table.dataTable {
+      width: 100%;
+      background-color: white;
+      border-radius: 8px;
+      overflow-x: auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    form input, form textarea {
+      display: block;
+      width: 100%;
+      margin-bottom: 1em;
+      padding: 0.5em;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    form button {
+      background-color: #2b6cb0;
+      color: white;
+      padding: 0.5em 1em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Projeto Web 🌐</h1>
+    <p>Desenvolvimento Web — Página Única</p>
+  </header>
+
+  <nav id="menu">
+    <div class="logo">🌐 Navegação</div>
+    <div class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('active')">☰</div>
+    <ul>
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#tabela">Tabela</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <section id="inicio">
+    <h2>Início</h2>
+    <p>Bem-vindo ao projeto de aula prática. Aqui você verá uma tabela dinâmica com dados reais e uma interface responsiva.</p>
+  </section>
+
+  <section id="tabela">
+    <h2>Tabela de Países</h2>
+    <table id="tabelaPaises" class="display">
+      <thead>
+        <tr>
+          <th>País</th>
+          <th>População</th>
+        </tr>
+      </thead>
+    </table>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre o Projeto</h2>
+    <p>Este projeto foi desenvolvido como parte da disciplina de Desenvolvimento Web, utilizando HTML, CSS, JavaScript e o plugin DataTables.</p>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <form>
+      <input type="text" placeholder="Seu nome">
+      <input type="email" placeholder="Seu e-mail">
+      <textarea placeholder="Mensagem"></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
+  <script>
+    fetch('https://restcountries.com/v3.1/all?fields=name,population')
+      .then(res => res.json())
+      .then(data => {
+        const paises = data.map(pais => ({
+          nome: pais.name?.common || 'Desconhecido',
+          populacao: pais.population?.toLocaleString('pt-BR') || '0'
+        }));
+
+        $('#tabelaPaises').DataTable({
+          data: paises,
+          columns: [
+            { data: 'nome', title: 'País' },
+            { data: 'populacao', title: 'População' }
+          ]
+        });
+      })
+      .catch(err => {
+        console.error('Erro ao carregar dados:', err);
+      });
+  </script>
+
+</body>
+</html>

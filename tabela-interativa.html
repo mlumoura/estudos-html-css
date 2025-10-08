@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Conversor de Moedas</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 2em; }
+    input, select, button { margin: 0.5em; padding: 0.5em; font-size: 1em; }
+    .resultado { font-size: 1.5em; margin-top: 1em; color: green; }
+  </style>
+</head>
+<body>
+  <h2>Conversor de Moedas 💱</h2>
+
+  <input type="number" id="valor" placeholder="Valor" value="1">
+  <select id="de">
+    <option value="USD">USD</option>
+    <option value="EUR">EUR</option>
+    <option value="BRL">BRL</option>
+    <option value="JPY">JPY</option>
+  </select>
+  →
+  <select id="para">
+    <option value="BRL">BRL</option>
+    <option value="USD">USD</option>
+    <option value="EUR">EUR</option>
+    <option value="JPY">JPY</option>
+  </select>
+  <button onclick="converter()">Converter</button>
+
+  <div id="resultado" class="resultado"></div>
+
+  <script>
+    function converter() {
+      const valor = parseFloat(document.getElementById('valor').value);
+      const de = document.getElementById('de').value;
+      const para = document.getElementById('para').value;
+
+      fetch(`https://api.frankfurter.app/latest?amount=${valor}&from=${de}&to=${para}`)
+        .then(res => res.json())
+        .then(data => {
+          const convertido = data.rates[para].toFixed(2);
+          document.getElementById('resultado').innerText = `${valor} ${de} = ${convertido} ${para}`;
+        })
+        .catch(err => {
+          document.getElementById('resultado').innerText = 'Erro na conversão.';
+          console.error(err);
+        });
+    }
+  </script>
+</body>
+</html>

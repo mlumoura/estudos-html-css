@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Países via Axios</title>
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.10.22/css/jquery.dataTables.min.css">
+</head>
+<body>
+
+  <h2>População dos Países (via API com Axios)</h2>
+
+  <table id="tabelaAxios" class="display">
+    <thead>
+      <tr>
+        <th>País</th>
+        <th>População</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- Bibliotecas -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
+
+  <!-- Script Axios + DataTables -->
+  <script>
+    axios.get('https://restcountries.com/v3.1/all?fields=name,population')
+
+      .then(response => {
+        const paises = response.data.map(pais => ({
+          nome: pais.name.common,
+          populacao: pais.population
+        }));
+
+        $('#tabelaAxios').DataTable({
+          data: paises,
+          columns: [
+            { data: 'nome', title: 'País' },
+            { data: 'populacao', title: 'População' }
+          ]
+        });
+      })
+      .catch(error => {
+        console.error('Erro ao buscar dados:', error);
+      });
+  </script>
+
+</body>
+</html>

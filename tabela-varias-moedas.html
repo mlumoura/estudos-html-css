@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cotações Múltiplas</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 2em; }
+    .cotacao { font-size: 1.5em; margin: 1em 0; color: darkblue; }
+  </style>
+</head>
+<body>
+  <h2>Cotações do Dólar 💵</h2>
+  <div id="cotações"></div>
+
+  <script>
+    const moedas = ['BRL', 'EUR', 'GBP', 'JPY'];
+    const base = 'USD';
+
+    fetch(`https://api.frankfurter.app/latest?from=${base}&to=${moedas.join(',')}`)
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('cotações');
+        moedas.forEach(moeda => {
+          const valor = data.rates[moeda].toFixed(2);
+          container.innerHTML += `<p class="cotacao">1 ${base} = ${valor} ${moeda}</p>`;
+        });
+      })
+      .catch(err => {
+        document.getElementById('cotações').innerHTML = 'Erro ao carregar cotações.';
+        console.error(err);
+      });
+  </script>
+</body>
+</html>

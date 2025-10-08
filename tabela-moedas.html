@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cotação de Moedas</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 2em; }
+    .valor { font-size: 2em; margin-top: 1em; color: green; }
+  </style>
+</head>
+<body>
+  <h2>Cotação do Dólar para Real 💵</h2>
+  <div id="cotacao"></div>
+
+  <script>
+  fetch('https://api.frankfurter.app/latest?from=USD&to=BRL')
+    .then(res => res.json())
+    .then(data => {
+      const valor = data.rates.BRL.toFixed(2);
+      document.getElementById('cotacao').innerHTML = `
+        <p class="valor">1 USD = ${valor} BRL</p>
+      `;
+    })
+    .catch(err => {
+      document.getElementById('cotacao').innerHTML = 'Erro ao carregar cotação.';
+      console.error(err);
+    });
+</script>
+
+</body>
+</html>
+
